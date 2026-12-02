@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Shakibul Chowdhury</title>
+
+<style>
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(160, 185, 220, 0.28), transparent 30%),
+    radial-gradient(circle at 88% 12%, rgba(190, 205, 235, 0.22), transparent 34%),
+    radial-gradient(circle at 50% 100%, rgba(220, 230, 245, 0.28), transparent 42%),
+    linear-gradient(135deg, #eef3f8, #f8fafc 45%, #eef4fb);
+  color: #222;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.75;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(80, 105, 135, 0.12) 1px, transparent 1px),
+    radial-gradient(circle, rgba(80, 105, 135, 0.06) 1px, transparent 1px);
+  background-size: 140px 140px, 200px 200px;
+  background-position: 30px 40px, 90px 120px;
+  opacity: 0.22;
+}
+
+.page-wrapper {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+  position: relative;
+}
+
+.site-header {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255,255,255,0.96),
+      rgba(238,244,251,0.97)
+    );
+  padding: 62px;
+  border-radius: 22px 22px 0 0;
+  border: 1px solid #d5e0ea;
+  box-shadow: 0 12px 32px rgba(55, 80, 110, 0.08);
+}
+
+.site-title {
+  font-size: 4rem;
+  font-weight: 700;
+  margin: 0;
+  color: #1f2d3a;
+  letter-spacing: -1px;
+}
+
+.site-subtitle {
+  margin-top: 14px;
+  font-size: 1.35rem;
+  color: #4d6478;
+}
+
+.site-affiliation {
+  margin-top: 10px;
+  font-size: 1.08rem;
+  color: #627587;
+}
+
+.site-tags {
+  margin-top: 22px;
+  color: #728292;
+  font-size: 1rem;
+}
+
+.profile-links {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.profile-links a {
+  color: #2f5877;
+  background: rgba(241, 246, 252, 0.95);
+  border: 1px solid #d5e0ea;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.94rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.profile-links a:hover {
+  background: #e7eff8;
+  transform: translateY(-1px);
+}
+
+.nav-bar {
+  background: #8094a5;
+  padding: 15px 36px;
+  border-radius: 0 0 22px 22px;
+  margin-bottom: 44px;
+  box-shadow: 0 8px 22px rgba(55, 80, 110, 0.10);
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 26px;
+}
+
+.nav-links a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: opacity 0.2s ease;
+}
+
+.nav-links a:hover {
+  opacity: 0.78;
+}
+
+.content {
+  background: rgba(255, 255, 255, 0.97);
+  padding: 68px;
+  border-radius: 22px;
+  border: 1px solid #dbe4ed;
+  box-shadow: 0 12px 35px rgba(55, 80, 110, 0.08);
+}
+
+section {
+  margin-bottom: 82px;
+}
+
+section:last-child {
+  margin-bottom: 0;
+}
+
+h2 {
+  font-size: 2rem;
+  color: #2f5877;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #dbe3eb;
+}
+
+p {
+  font-size: 1.08rem;
+  color: #2d2d2d;
+}
+
+.paper {
+  margin-top: 34px;
+}
+
+.paper-title {
+  font-weight: 700;
+  font-size: 1.18rem;
+  margin-bottom: 8px;
+  color: #1f2d3a;
+}
+
+.paper-title a {
+  color: #1f2d3a;
+  text-decoration: none;
+}
+
+.paper-title a:hover {
+  color: #2f5877;
+}
+
+.journal {
+  font-style: italic;
+  color: #6b7280;
+  margin-bottom: 14px;
+}
+
+ul {
+  padding-left: 28px;
+}
+
+li {
+  margin-bottom: 10px;
+}
+
+a {
+  color: #2f5877;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.news-box {
+  background: #f6f9fc;
+  border-left: 4px solid #7f95a8;
+  padding: 18px 22px;
+  border-radius: 12px;
+  margin-top: 20px;
+}
+
+.news-item {
+  margin-bottom: 12px;
+}
+
+.news-item:last-child {
+  margin-bottom: 0;
+}
+
+footer {
+  margin-top: 65px;
+  text-align: center;
+  color: #667788;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+
+  .site-title {
+    font-size: 2.7rem;
+  }
+
+  .site-header {
+    padding: 40px;
+  }
+
+  .content {
+    padding: 36px;
+  }
+
+  .nav-bar {
+    padding: 18px 20px;
+  }
+
+  .nav-links {
+    gap: 18px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="page-wrapper">
+
+<header class="site-header">
+
+<h1 class="site-title">
+Shakibul Chowdhury
+</h1>
+
+<div class="site-subtitle">
+Researcher in General Relativity and Astrophysics
+</div>
+
+<div class="site-affiliation">
+City College of New York (CUNY)
+</div>
+
+<div class="site-tags">
+General Relativity • Black Holes • X-ray Polarimetry • Compact Objects
+</div>
+
+<div class="profile-links">
+
+<a href="https://arxiv.org/abs/2605.11734" target="_blank">
+arXiv
+</a>
+
+<a href="https://iopscience.iop.org/article/10.3847/1538-4357/ae6652" target="_blank">
+ApJ Paper
+</a>
+
+<a href="files/Shak_CV.pdf" target="_blank">
+CV
+</a>
+
+<a href="mailto:shakibul.chowdhury@gmail.com">
+Email
+</a>
+
+</div>
+
+</header>
+
+<nav class="nav-bar">
+
+<div class="nav-links">
+
+<a href="#interests">Research Interests</a>
+<a href="#summary">Research Summary</a>
+<a href="#news">News</a>
+<a href="#current">Current Projects</a>
+<a href="#publications">Publications</a>
+<a href="#submitted">Submitted Work</a>
+<a href="#experience">Research Experience</a>
+<a href="#training">Training</a>
+<a href="#notes">Notes & Resources</a>
+<a href="#teaching">Teaching</a>
+
+</div>
+
+</nav>
+
+<main class="content">
+
+<section id="interests">
+
+<h2>Research Interests</h2>
+
+<p>
+General relativity, compact objects, relativistic radiation transport,
+Kerr spacetime, X-ray polarimetry, black-hole timing signatures,
+neutron stars, and observable signatures of strong gravity.
+</p>
+
+</section>
+
+<section id="summary">
+
+<h2>Research Summary</h2>
+
+<p>
+My research focuses on polarization transport, relativistic timing
+phenomena, and radiation transport in Kerr spacetime, with
+applications to X-ray polarimetry, black-hole spin diagnostics,
+and compact-object astrophysics. I develop computational frameworks
+for strong-gravity observables using numerical methods in Python and C++.
+</p>
+
+</section>
+
+<section id="news">
+
+<h2>News</h2>
+
+<div class="news-box">
+
+<div class="news-item">
+• Kerr polarization-transport paper published in <i>The Astrophysical Journal</i> (2026).
+</div>
+
+<div class="news-item">
+• Kerr timing-asymmetry preprint submitted to <i>The Astrophysical Journal</i>.
+</div>
+
+<div class="news-item">
+• Near-extremal Kerr lensing manuscript revised and resubmitted to <i>Physical Review D</i>.
+</div>
+
+</div>
+
+</section>
+
+<section id="current">
+
+<h2>Current Projects</h2>
+
+<div class="paper">
+
+<div class="paper-title">
+Relativistic Time-Delay Asymmetry in Kerr Spacetime
+</div>
+
+<p>
+Studying mirror-paired photon arrival-time asymmetries in Kerr spacetime
+as potential timing signatures of black-hole spin and frame dragging.
+This work combines relativistic ray tracing, image-plane delay maps,
+and observationally motivated timing diagnostics.
+</p>
+
+</div>
+
+<div class="paper">
+
+<div class="paper-title">
+Polarization Transport in Strong Gravity
+</div>
+
+<p>
+Developing numerical methods for EVPA evolution and parallel transport
+of polarization vectors along null geodesics, with applications to
+X-ray polarimetry and compact-object observations.
+</p>
+
+</div>
+
+</section>
+
+<section id="publications">
+
+<h2>Publications</h2>
+
+<div class="paper">
+
+<div class="paper-title">
+
+<a href="https://iopscience.iop.org/article/10.3847/1538-4357/ae6652" target="_blank">
+
+Kerr Polarization Transport: Accuracy and Performance in General Relativistic Light Propagation
+
+</a>
+
+</div>
+
+<div class="journal">
+Shakibul Chowdhury (2026). The Astrophysical Journal, <strong>1003</strong>, 107.
+</div>
+
+<p>
+Developed and benchmarked polarization parallel transport along equatorial
+Kerr photon trajectories using observer-screen projection and a fourth-order
+Runge–Kutta integrator. For spins up to magnitude 0.9, the method achieved
+a median polarization-angle difference of 0.09° and at least a fivefold
+speedup relative to a high-accuracy reference integrator.
+</p>
+
+<p>
+<a href="https://doi.org/10.3847/1538-4357/ae6652" target="_blank" rel="noopener noreferrer">Published article</a>
+· <a href="https://arxiv.org/abs/2511.07762" target="_blank" rel="noopener noreferrer">arXiv:2511.07762</a>
+</p>
+
+</div>
+
+</section>
+
+<section id="submitted">
+
+<h2>Preprints and Submitted Manuscripts</h2>
+
+<div class="paper">
+
+<div class="paper-title">
+<a href="https://arxiv.org/abs/2610.02900" target="_blank" rel="noopener noreferrer">
+Uniform Strong-Deflection Lensing in Near-Extremal Kerr
+</a>
+</div>
+
+<div class="journal">
+Shakibul Chowdhury (2026). Revised and resubmitted to Physical Review D.
+</div>
+
+<p>
+Developed an analytical description connecting logarithmic light deflection
+below maximal Kerr spin with power-law behavior at extremality for prograde
+equatorial rays. A matched next-order correction improved agreement with
+high-precision geodesic integrations for all 55 trajectories tested.
+</p>
+
+<p>
+<a href="https://arxiv.org/abs/2610.02900" target="_blank" rel="noopener noreferrer">arXiv:2610.02900</a>
+</p>
+
+</div>
+
+<div class="paper">
+
+<div class="paper-title">
+
+<a href="https://arxiv.org/abs/2605.11734" target="_blank">
+
+A New Timing Signature of Black Hole Spin: Time-Delay Asymmetry in Kerr Accretion Flows
+
+</a>
+
+</div>
+
+<div class="journal">
+Shakibul Chowdhury (2026). Submitted to The Astrophysical Journal.
+</div>
+
+<p>
+Introduces a mirror-paired asymmetry in photon arrival times that vanishes
+in the nonrotating limit and depends on spin, viewing angle, and emission
+radius. Current work tests whether this signature survives when reflected
+light across an accretion disk is combined into an X-ray echo.
+</p>
+
+<p>
+<a href="https://arxiv.org/abs/2605.11734" target="_blank" rel="noopener noreferrer">arXiv:2605.11734</a>
+</p>
+
+</div>
+
+</section>
+
+<section id="experience">
+
+<h2>Research Experience</h2>
+
+<div class="paper">
+
+<div class="paper-title">
+Relativistic Polarization and Timing in Kerr Spacetime
+</div>
+
+<p>
+Developed computational frameworks for relativistic polarization
+transport, EVPA evolution, and timing asymmetries near rotating
+black holes using numerical ray-tracing methods in Kerr spacetime.
+</p>
+
+</div>
+
+<div class="paper">
+
+<div class="paper-title">
+Gaia-Based Photometric Analysis of HMXBs
+</div>
+
+<p>
+Performed Gaia-calibrated photometric reduction and optical variability
+analysis of high-mass X-ray binaries in collaboration with Prof. Joshua Tan.
+</p>
+
+</div>
+
+<div class="paper">
+
+<div class="paper-title">
+Neutron-Star Equation of State and Tidal Deformability
+</div>
+
+<p>
+Computed neutron-star mass-radius relations and tidal deformabilities
+from tabulated EOS models and compared predictions with GW170817 constraints.
+</p>
+
+</div>
+
+</section>
+
+<section id="training">
+
+<h2>Independent Study & Training</h2>
+
+<p>
+Completed graduate coursework and independent study in general relativity,
+compact objects, and computational astrophysics at CCNY. Much of my current
+research program was developed through self-directed theoretical and
+computational work in relativistic astrophysics.
+</p>
+
+</section>
+
+<section id="notes">
+
+<h2>Notes & Resources</h2>
+
+<p>
+I plan to upload selected notes, derivations, and problem-solving materials
+related to general relativity, black holes, neutron stars, compact objects,
+and computational astrophysics.
+</p>
+
+<ul>
+
+<li>General Relativity notes</li>
+
+<li>Black hole physics notes</li>
+
+<li>Neutron star and compact object notes</li>
+
+<li>Relativistic ray tracing and polarization transport notes</li>
+
+<li>Selected computational astrophysics notebooks and derivations</li>
+
+</ul>
+
+</section>
+
+<section id="teaching">
+
+<h2>Teaching</h2>
+
+<p>
+Teaching assistant and laboratory instructor for introductory physics at CCNY,
+with additional experience tutoring calculus, algebra, geometry,
+and university-level physics.
+</p>
+
+</section>
+
+<section id="contact">
+
+<h2>Contact</h2>
+
+<p>
+
+Email:
+<a href="mailto:shakibul.chowdhury@gmail.com">
+shakibul.chowdhury@gmail.com
+</a>
+
+</p>
+
+</section>
+
+</main>
+
+<footer>
+© 2026 Shakibul Chowdhury
+</footer>
+
+</div>
+
+</body>
+</html>
